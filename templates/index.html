@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Current Weather</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="weather-app">
+        <h1>Current Weather</h1>
+
+        <form method="post" class="weather-form">
+            <label for="city">City</label>
+            <div class="form-row">
+                <input
+                    id="city"
+                    name="city"
+                    type="text"
+                    value="{{ city }}"
+                    placeholder="Enter a city"
+                    autocomplete="address-level2"
+                    required
+                >
+                <button type="submit">Get weather</button>
+            </div>
+        </form>
+
+        {% if error %}
+            <div class="error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        {% if weather %}
+            <section class="weather-card" aria-live="polite">
+                <div class="weather-heading">
+                    {% if weather.icon %}
+                        <img src="{{ weather.icon }}" alt="{{ weather.description }} weather icon">
+                    {% endif %}
+                    <div>
+                        <h2>{{ weather.city }}</h2>
+                        <p>{{ weather.description }}</p>
+                    </div>
+                </div>
+
+                <p class="temperature">{{ weather.temperature }}&deg;C</p>
+                <p class="feels-like">Feels like {{ weather.feels_like }}&deg;C</p>
+
+                <dl class="weather-details">
+                    <div>
+                        <dt>Humidity</dt>
+                        <dd>{{ weather.humidity }}%</dd>
+                    </div>
+                    <div>
+                        <dt>Wind</dt>
+                        <dd>{{ weather.wind }} km/h</dd>
+                    </div>
+                </dl>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>
